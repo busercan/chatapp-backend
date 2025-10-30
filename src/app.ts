@@ -7,7 +7,6 @@ import userRoutes from "./routes/user.route";
 import messageRoutes from "./routes/mesages.route";
 import roomRoutes from "./routes/room.route";
 import notifRoutes from "./routes/notification.route";
-import agoraRoutes from "./routes/agora.route";
 import { swaggerDocs } from "./config/swagger";
 import http from "http";
 import { initSocket } from './socket/socketMeneger';
@@ -45,7 +44,6 @@ app.use("/api/users", userRoutes);
 app.use("/api/messages", messageRoutes);
 app.use("/api/rooms", roomRoutes);
 app.use("/api/notifications", notifRoutes);
-app.use("/api/agora", agoraRoutes)
 
 
 //Swagger

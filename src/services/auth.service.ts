@@ -44,7 +44,7 @@ class AuthService {
             if(privacyAccepted !== true) {
                 return new ServiceResponse(true, "Privacy policy must be accepted", null);
             }
-            const agoraUid = Math.floor(100000 + Math.random() * 900000);
+
             const { code, expires } = this.generateVerificationCode();
             const hashedPassword = await bcrypt.hash(password, 10);
             const newUser = await userRepository.create({ email, userName, fullName, password: hashedPassword });
@@ -52,7 +52,6 @@ class AuthService {
             newUser.verificationExpires = expires;
             newUser.isVerified = false;
             newUser.privacyAccepted = privacyAccepted;
-            newUser.agoraUid = agoraUid;
             await newUser.save();
 
             await sendVerificationEmail(email, code);

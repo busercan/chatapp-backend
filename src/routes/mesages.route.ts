@@ -2,7 +2,6 @@ import { Router } from "express";
 import messageController from "../controllers/message.controller";
 import { authMiddleware } from "../middleware/authMiddleware";
 import {upload} from "../utils/multer"
-
 const router = Router();
 router.use(authMiddleware);
 

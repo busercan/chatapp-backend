@@ -20,7 +20,6 @@ export interface IUser extends Document {
     privacyAccepted?: boolean;     
     lastSeen: Date; 
     fcmToken?: string;
-    agoraUid?: number;
     createdAt: Date;
     updatedAt: Date;   
 }
@@ -39,7 +38,6 @@ const UserSchema = new mongoose.Schema<IUser>({
     verificationCode: { type: String },
     verificationExpires: { type: Date },
     privacyAccepted: { type: Boolean, default: false, required: true },
-    agoraUid: { type: Number, unique: true, default: null },
     lastSeen: { type: Date, default: Date.now},
     fcmToken: { type: String, default: null },
 },

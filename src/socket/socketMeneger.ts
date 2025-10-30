@@ -6,8 +6,6 @@ import { setupGroupChatSocket } from "./groupChatSocket";
 import { redis } from "../config/redis";
 import { clear } from "console";
 import { User } from "../models/User";
-import { set } from "mongoose";
-import { setupCallSocket } from "./callSocket";
 
 config();
 
@@ -57,7 +55,6 @@ export const initSocket = (server: any) => {
 
         setupPrivateChatSocket(io, socket);
         setupGroupChatSocket(io,socket);
-        setupCallSocket(io,socket);
         
         socket.on("disconnect", async () =>{
             clearInterval(interval);

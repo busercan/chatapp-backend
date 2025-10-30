@@ -55,15 +55,12 @@ export const setupGroupChatSocket = (io: Server, socket: Socket) => {
                 socket.emit("join_failed", { message: "Incorrect PIN" });
                 return;
             }
-            socket.join(roomId);
-            if (room.roomType === "protected") {
-                socket.emit("join_success", "Joined protected room successfully");
-            }
-        }else {
-            socket.join(roomId);
-            //socket.emit("join_success", { message: "Joined group room successfully" });
+
+            room.members.push(userId);
+            await room.save();
+            socket.emit("join_success", { message: "Joined protected room successfully" });
         }
-        
+        socket.join(roomId);
 
         const messages = await Message.find({ roomId }).sort({ createdAt: 1 });
         const messagesWithNames = await Promise.all(messages.map(async m => {
